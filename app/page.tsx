@@ -14,7 +14,7 @@ const items:{id:Page;label:string;note:string;className:string;emoji:string}[]=[
 {id:'website',label:'Website',note:'Web Design · Live Experiences',className:'obj-imac',emoji:'↗'},
 {id:'3d',label:'3D Modelling',note:'Booth · Spatial Design',className:'obj-booth',emoji:'◇'},
 {id:'aigc',label:'AIGC',note:'Commercial · Short Video',className:'obj-robot',emoji:'◡'}];
-const navigationItems:Page[]=['graphic','website','aigc','pgvg','3d'];
+const tourSteps:Page[]=['about','graphic','website','aigc','pgvg','3d'];
 const path=(n:number)=>`/works/graphic/graphic-${String(n).padStart(2,'0')}.webp`;
 const posterGroups=[
  {title:'GWTT',kind:'Poster',images:[path(8)]},{title:'ScentPur',kind:'Artboard',images:[path(9)]},
@@ -62,10 +62,12 @@ export default function Home(){
  useEffect(()=>{const hash=location.hash.slice(1) as Page;if(hash==='about'||items.some(x=>x.id===hash))setPage(hash);const t=setTimeout(()=>setReady(true),350);return()=>clearTimeout(t)},[]);
  useEffect(()=>{document.body.classList.toggle('mobile-menu-open',menuOpen);return()=>document.body.classList.remove('mobile-menu-open')},[menuOpen]);
  const go=(next:Page)=>{setPage(next);setMenuOpen(false);setReady(false);setTimeout(()=>setReady(true),40);history.replaceState(null,'',next==='home'?'#':`#${next}`);window.scrollTo({top:0,behavior:'instant'})};
+ const nextTourPage=tourSteps[tourSteps.indexOf(page)+1]??'home';
+ const nextTourLabel=nextTourPage==='about'?'About Me':nextTourPage==='home'?'Home':items.find(item=>item.id===nextTourPage)?.label;
  return <main className={`site page-${page} ${ready?'page-ready':''}`}>
-  <header className="topbar"><button className="brand" onClick={()=>go('home')}><span>J</span><b className="brand-desktop">JOSEPHINE</b><b className="brand-mobile">Mah Jie Yi</b></button><button className="menu-toggle" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'×':'☰'}</button><nav className={menuOpen?'open':''}><button className={page==='about'?'active':''} onClick={()=>go('about')}>About Me</button>{navigationItems.map(id=>{const x=items.find(item=>item.id===id)!;return <button className={page===x.id?'active':''} key={x.id} onClick={()=>go(x.id)}>{x.label}</button>})}<a className="mobile-contact-link" href="https://wa.link/gp0ucn" target="_blank" rel="noopener noreferrer"><i/> Contact</a></nav><a className="available" href="https://wa.link/gp0ucn" target="_blank" rel="noopener noreferrer"><i/> Contact</a></header>
+  <header className="topbar"><button className="brand" onClick={()=>go('home')}><span>J</span><b className="brand-desktop">JOSEPHINE</b><b className="brand-mobile">Mah Jie Yi</b></button><button className="menu-toggle" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'×':'☰'}</button><nav className={menuOpen?'open':''}><button className={page==='about'?'active':''} onClick={()=>go('about')}>About Me</button>{items.map(x=><button className={page===x.id?'active':''} key={x.id} onClick={()=>go(x.id)}>{x.label}</button>)}<a className="mobile-contact-link" href="https://wa.link/gp0ucn" target="_blank" rel="noopener noreferrer"><i/> Contact</a></nav><a className="available" href="https://wa.link/gp0ucn" target="_blank" rel="noopener noreferrer"><i/> Contact</a></header>
   <div className="view-key" key={page}>{page==='home'&&<CreativeSpace go={go}/>} {page==='about'&&<About/>} {page==='graphic'&&<Graphic/>} {page==='pgvg'&&<PGVG/>} {page==='website'&&<Web/>} {page==='3d'&&<Models/>} {page==='aigc'&&<Lab/>}</div>
-  <button className="mascot" onClick={()=>go(page==='home'?'aigc':'home')}><span>•ᴗ•</span><i>{page==='home'?'Need a tour?':'Back home'}</i></button>
+  <button className="mascot" onClick={()=>go(nextTourPage)} aria-label={`Continue tour to ${nextTourLabel}`}><span>•ᴗ•</span><i>{page==='home'?'Need a tour?':`Next: ${nextTourLabel}`}</i></button>
  </main>
 }
 const indexPreviews=[
