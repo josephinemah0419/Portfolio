@@ -54,6 +54,6 @@
 @media(max-width:767px){
  .web-page .website-link-grid{gap:10px 12px}
  .web-page .website-link-grid>.live-project-card{gap:10px}
- .website-motion-toggle{min-height:36px;right:5px;bottom:5px}
+ .website-motion-toggle{min-height:44px;right:5px;bottom:5px}
 }
 @media(max-width:349px){.web-page .website-link-grid{grid-template-columns:minmax(0,1fr)}}

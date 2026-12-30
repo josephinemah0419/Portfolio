@@ -16,6 +16,14 @@
 .info a { color: inherit; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 .divider { width: 100%; margin-top: 28px; border-bottom: 1px solid #444; }
 
+@media (min-width: 768px) and (hover: none) {
+  .info a { min-width: 44px; min-height: 44px; }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1080px; gap: 20px 16px; }
+}
+
 @media (max-width: 767px) {
   .grid { width: calc(100% - 8px); max-width: none; gap: 18px 12px; }
   .media video { border-radius: 0; }

@@ -108,7 +108,8 @@
 /* Mobile cover keeps the original desktop studio composition. */
 @media(max-width:767px){
  .topbar{height:calc(70px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
- .topbar nav{width:100vw;height:100svh;max-height:100svh;padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom));justify-content:center;counter-reset:mobile-nav}
+ .topbar nav{width:100vw;height:100svh;max-height:100svh;padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom));justify-content:flex-start;justify-content:safe center;counter-reset:mobile-nav;visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+ .topbar nav.open{visibility:visible;transition:transform .28s ease,visibility 0s}
  .topbar nav button,.mobile-resume-link{counter-increment:mobile-nav;position:relative;padding-left:48px!important;font-size:clamp(20px,6.2vw,27px)!important}
  .topbar nav button:before,.mobile-resume-link:before{content:counter(mobile-nav,decimal-leading-zero);position:absolute;left:4px;top:50%;transform:translateY(-50%);font:9px Arial,sans-serif;letter-spacing:.12em;color:#9d978d}
  .page-home .studio{height:100svh;min-height:620px;padding:0;overflow:hidden;display:block;position:relative}
@@ -163,7 +164,7 @@
 .print-grid.banners a:first-child{grid-column:1/-1}
 .print-grid.banners a:first-child img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
 @media(max-width:767px){.print-grid.banners a:first-child{grid-column:auto}}
-@media(max-width:359px){.pgvg-page .photo-strip{columns:1}}
+@media(max-width:349px){.pgvg-page .photo-strip{columns:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.room{transform:none!important}}
 
 /* Home desktop scene: all desk objects share the tabletop as their baseline. */
@@ -376,3 +377,34 @@
 
 
 @media(max-width:340px){.lab-page .ai-video-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media(min-width:951px){.graphic-jump{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Photography previews stay uncropped and open in the shared enlarged view. */
+.pgvg-page .photo-strip button{position:relative;display:inline-block;width:100%;margin:0 0 14px;padding:0;border:0;background:transparent;text-align:left;vertical-align:top;break-inside:avoid;cursor:zoom-in}
+.pgvg-page .photo-strip button img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.pgvg-page .photo-strip button:focus-visible{outline:3px solid #91b99b;outline-offset:3px}
+@media(min-width:1024px){.pgvg-page .photo-strip{width:min(88vw,1080px);columns:4;column-gap:16px}}
+@media(max-width:767px){.pgvg-page .photo-strip button{margin-bottom:10px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pgvg-page .photo-strip button{transition:filter .28s ease}.pgvg-page .photo-strip button img{transition:transform .28s ease}.pgvg-page .photo-strip button:hover,.pgvg-page .photo-strip button:focus-visible{z-index:2}.pgvg-page .photo-strip button:hover img,.pgvg-page .photo-strip button:focus-visible img{transform:scale(1.035)}}
+
+/* Tablet navigation keeps every destination accessible in portrait and landscape. */
+@media(min-width:768px) and (max-width:1100px){
+ body.mobile-menu-open{overflow:hidden}
+ .topbar{grid-template-columns:1fr auto;padding-inline:24px}
+ .menu-toggle{display:grid;place-items:center;position:relative;z-index:102;width:48px;height:48px;border:0;background:transparent;font-size:25px;cursor:pointer}
+ .topbar nav{display:flex;position:fixed;inset:0;z-index:100;width:100vw;height:100svh;max-height:100svh;padding:calc(96px + env(safe-area-inset-top)) max(24px,calc((100vw - 520px)/2)) calc(30px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;justify-content:flex-start;justify-content:safe center;gap:4px;overflow-y:auto;background:#f7f5f0;transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+ .topbar nav.open{transform:translateX(0);visibility:visible;transition:transform .28s ease,visibility 0s}
+ .topbar nav button{display:flex;align-items:center;min-height:56px;padding:8px 4px;border-bottom:1px solid var(--line);font:24px Georgia;text-align:left;opacity:.72}
+ .topbar nav .active{opacity:1;color:#a76149;text-decoration:none}
+ .topbar nav .mobile-contact-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:14px;padding:11px 18px;border:1px solid #bbb7ae;border-radius:50px;color:inherit;font:18px Georgia;text-decoration:none}
+ .mobile-contact-link i{width:7px;height:7px;background:#66a76e;border-radius:50%}
+ .available{display:none}
+}
+@media(min-width:768px) and (max-width:900px){
+ .about-scrapbook .scrap-book{aspect-ratio:auto;min-height:640px}
+ .about-scrapbook .page-spread{position:relative;inset:auto;min-height:640px}
+ .about-scrapbook .copy-page{padding-bottom:125px}
+ .about-scrapbook .meaningful{position:relative;left:auto;bottom:auto;margin:24px 0 0}
+ .about-scrapbook .resume-right{padding-bottom:70px}
+}
